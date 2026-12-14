@@ -1,0 +1,132 @@
+
+body {
+  margin: 0;
+  padding-bottom: 20px;
+  overflow-x: hidden;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(#050b24, #0f2f8a);
+  min-height: 100vh;
+}
+
+h1 { margin: 15px 0 5px; color: #8fd0ff; }
+p  { margin: 0 0 10px; }
+
+button {
+  font-size: 16px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 20px;
+  background: #8fd0ff;
+  cursor: pointer;
+  position: relative;
+  z-index: 5;
+}
+
+
+.star {
+  position: fixed;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  to { transform: translateY(110vh); }
+}
+
+
+.bouquet {
+  position: relative;
+  width: 340px;
+  height: 470px;
+  margin: 0 auto;
+}
+
+
+.bouquet div, .bouquet img { position: absolute; }
+
+
+.paper-back {
+  left: 0;
+  top: 10px;
+  width: 340px;
+  height: 300px;
+  background: linear-gradient(#cfe9ff, #5aa4ff);
+  clip-path: polygon(0 30%, 15% 5%, 35% 20%, 50% 0, 65% 20%, 85% 5%, 100% 30%, 75% 100%, 25% 100%);
+  z-index: 1;
+}
+
+
+.head {
+  width: 105px;
+  transform: translate(-50%, -50%);  
+  cursor: pointer;
+  z-index: 2;
+}
+
+
+.paper-front {
+  left: 20px;
+  top: 225px;
+  width: 300px;
+  height: 110px;
+  background: linear-gradient(#4a97ff, #1b4fd8);
+  clip-path: polygon(0 10%, 25% 0, 50% 10%, 75% 0, 100% 10%, 70% 100%, 30% 100%);
+  z-index: 3;
+}
+
+
+.base {
+  left: 100px;
+  top: 330px;
+  width: 140px;
+  height: 120px;
+  background: linear-gradient(90deg, #1b4fd8, #4a97ff, #1b4fd8);
+  clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
+  z-index: 3;
+}
+
+
+.ribbon {
+  background: radial-gradient(white 25%, transparent 28%) 0 0 / 10px 10px, #2f6fe0;
+  z-index: 4;
+}
+.wing-left  { left: 80px;  top: 320px; width: 80px; height: 45px; clip-path: polygon(100% 40%, 0 0, 0 100%, 100% 60%); }
+.wing-right { left: 180px; top: 320px; width: 80px; height: 45px; clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%); }
+.knot       { left: 158px; top: 325px; width: 24px;  height: 35px; border-radius: 8px; }
+.tail       { width: 22px; height: 100px; top: 355px; transform-origin: top; }
+.tail-left  { left: 150px; transform: rotate(14deg); }
+.tail-right { left: 168px; transform: rotate(-12deg); }
+
+
+.falling {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  animation: fall 1.5s ease-in forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(200deg); }
+}
+
+.he {
+  position: fixed;
+  font-size: 32px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 10px #2f86ff, 0 0 4px #2f86ff;
+  pointer-events: none;
+  z-index: 11;
+  animation: fallText 2.5s ease-in forwards;
+}
+@keyframes fallText {
+  from { opacity: 1; }
+  to   { opacity: 1; transform: translateY(110vh); }
+}
+
+/* Smaller screens: shrink the bouquet a bit */
+@media (max-width: 360px), (max-height: 700px) {
+  .bouquet { zoom: 0.8; }
+}
